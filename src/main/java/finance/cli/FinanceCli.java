@@ -86,7 +86,7 @@ public final class FinanceCli {
                     output.println("Аккаунт создан. Введите login " + login);
                 } else {
                     service.login(login, password);
-                    output.println("Вход выполнен.");
+                    changed("Вход выполнен.");
                 }
             }
             case "logout" -> {

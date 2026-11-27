@@ -24,8 +24,8 @@ public final class Wallet {
 
     private static String categoryName(String name) {
         String value = name.strip();
-        if (value.isEmpty() || value.length() > 80 || value.matches(".*[;,\\p{Cntrl}].*")) {
-            throw new IllegalArgumentException("Название категории должно содержать 1–80 символов без запятых, точек с запятой и управляющих символов.");
+        if (value.isEmpty() || value.equals("*") || value.length() > 80 || value.matches(".*[;,|\"\\p{Cntrl}].*")) {
+            throw new IllegalArgumentException("Введите название категории длиной 1–80 символов без разделителей, кавычек и управляющих символов. Имя * зарезервировано.");
         }
         return value;
     }

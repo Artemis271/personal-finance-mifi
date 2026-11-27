@@ -28,7 +28,9 @@ public final class Main {
                 var codec = new CsvWalletCodec();
                 var service = new FinanceService(new FileAccountStore(data.resolve("accounts.db")), codec, new Pbkdf2Passwords());
                 var input = new BufferedReader(new InputStreamReader(System.in, StandardCharsets.UTF_8));
-                new FinanceCli(service, codec, input, System.out, System.console()).run();
+                Console console = System.console();
+                PrintStream output = console == null ? new PrintStream(System.out, true, StandardCharsets.UTF_8) : System.out;
+                new FinanceCli(service, codec, input, output, console).run();
             }
         } catch (IOException | InvalidPathException | OverlappingFileLockException error) {
             System.err.println("Ошибка приложения: " + error.getMessage());
